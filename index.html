@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop 313 | فروشگاه دیجیتال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d13;
+    --bg-elev:#11151e;
+    --bg-card:#141924;
+    --border:rgba(255,255,255,.08);
+    --border-soft:rgba(255,255,255,.05);
+    --text:#e9ecf2;
+    --text-dim:#8b93a7;
+    --text-faint:#5c6478;
+    --teal:#38d9c4;
+    --teal-dim:rgba(56,217,196,.14);
+    --amber:#ffb454;
+    --amber-dim:rgba(255,180,84,.14);
+    --danger:#ff6b6b;
+    --success:#34d399;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(56,217,196,.07), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(255,180,84,.06), transparent 40%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Vazirmatn', sans-serif;
+    min-height:100vh;
+    line-height:1.7;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  ::selection{background:var(--teal); color:#04140f;}
+
+  /* ---------- Topbar ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,13,19,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px;}
+  .brand .dot{color:var(--teal); font-family:'JetBrains Mono', monospace;}
+  .brand small{color:var(--text-faint); font-weight:500; font-size:12px; font-family:'JetBrains Mono', monospace;}
+  nav{display:flex; gap:4px; align-items:center;}
+  nav button{
+    background:none; color:var(--text-dim); padding:9px 16px; border-radius:999px;
+    font-size:14.5px; font-weight:500; transition:.15s;
+  }
+  nav button:hover{color:var(--text); background:rgba(255,255,255,.05);}
+  nav button.active{color:var(--bg); background:var(--teal);}
+  .auth-zone{display:flex; align-items:center; gap:10px;}
+  .balance-chip{
+    display:flex; align-items:center; gap:8px;
+    background:var(--bg-card); border:1px solid var(--border);
+    padding:7px 14px; border-radius:999px; font-size:13.5px;
+  }
+  .balance-chip b{font-family:'JetBrains Mono', monospace; color:var(--amber);}
+  .btn{
+    padding:9px 18px; border-radius:10px; font-weight:600; font-size:14px; transition:.15s;
+  }
+  .btn-primary{background:var(--teal); color:#04140f;}
+  .btn-primary:hover{filter:brightness(1.08); transform:translateY(-1px);}
+  .btn-ghost{background:rgba(255,255,255,.06); color:var(--text); border:1px solid var(--border);}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);}
+  .btn-danger{background:rgba(255,107,107,.12); color:var(--danger); border:1px solid rgba(255,107,107,.25);}
+
+  /* ---------- Hero ---------- */
+  .hero{max-width:1180px; margin:0 auto; padding:80px 24px 60px; display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; color:var(--teal); background:var(--teal-dim); padding:6px 12px; border-radius:999px; margin-bottom:20px;
+  }
+  .eyebrow::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal);}
+  .hero h1{font-size:46px; font-weight:800; line-height:1.25; margin-bottom:18px;}
+  .hero h1 span{color:var(--teal);}
+  .hero p{color:var(--text-dim); font-size:16px; max-width:480px; margin-bottom:30px;}
+  .hero-actions{display:flex; gap:12px;}
+  .stat-row{display:flex; gap:28px; margin-top:36px;}
+  .stat b{display:block; font-size:26px; font-family:'JetBrains Mono', monospace; color:var(--text);}
+  .stat span{font-size:12.5px; color:var(--text-faint);}
+
+  .terminal-card{
+    background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius);
+    overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
+  }
+  .terminal-head{display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--border-soft); background:rgba(255,255,255,.02);}
+  .terminal-head i{width:10px; height:10px; border-radius:50%; background:var(--border);}
+  .terminal-head i:nth-child(1){background:#ff5f56;}
+  .terminal-head i:nth-child(2){background:#ffbd2e;}
+  .terminal-head i:nth-child(3){background:#27c93f;}
+  .terminal-head span{margin-right:auto; margin-left:0; font-size:12px; color:var(--text-faint); font-family:'JetBrains Mono', monospace;}
+  .terminal-body{padding:22px; font-family:'JetBrains Mono', monospace; font-size:13.5px; color:#c7d3e0;}
+  .terminal-body .l{margin-bottom:8px;}
+  .terminal-body .k{color:var(--teal);}
+  .terminal-body .c{color:var(--text-faint);}
+  .cursor{display:inline-block; width:7px; height:14px; background:var(--teal); vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- Sections ---------- */
+  section{max-width:1180px; margin:0 auto; padding:70px 24px;}
+  .section-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:34px; flex-wrap:wrap; gap:14px;}
+  .section-head h2{font-size:28px; font-weight:800;}
+  .section-head p{color:var(--text-faint); font-size:14px; margin-top:6px;}
+
+  /* ---------- Products ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:20px;}
+  .card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column; transition:.2s;
+  }
+  .card:hover{transform:translateY(-4px); border-color:rgba(56,217,196,.3); box-shadow:0 20px 40px -20px rgba(0,0,0,.6);}
+  .card .img-wrap{aspect-ratio:4/3; overflow:hidden; background:#0d1119; position:relative;}
+  .card .img-wrap img{width:100%; height:100%; object-fit:cover; display:block; transition:.4s;}
+  .card:hover .img-wrap img{transform:scale(1.06);}
+  .stock-badge{
+    position:absolute; top:10px; left:10px; font-size:11px; padding:4px 9px; border-radius:999px;
+    background:rgba(10,13,19,.75); backdrop-filter:blur(6px); font-family:'JetBrains Mono', monospace;
+  }
+  .stock-badge.ok{color:var(--success); border:1px solid rgba(52,211,153,.3);}
+  .stock-badge.low{color:var(--amber); border:1px solid rgba(255,180,84,.3);}
+  .stock-badge.out{color:var(--danger); border:1px solid rgba(255,107,107,.3);}
+  .card-body{padding:16px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .card-body h3{font-size:15.5px; font-weight:700;}
+  .card-body .sku{font-size:11.5px; color:var(--text-faint); font-family:'JetBrains Mono', monospace;}
+  .price-row{display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:6px;}
+  .price{font-family:'JetBrains Mono', monospace; font-weight:700; color:var(--amber); font-size:16px;}
+  .price small{color:var(--text-faint); font-size:11px; font-weight:400;}
+  .buy-btn{
+    background:var(--teal-dim); color:var(--teal); border:1px solid rgba(56,217,196,.25);
+    padding:8px 16px; border-radius:9px; font-size:13.5px; font-weight:600; transition:.15s;
+  }
+  .buy-btn:hover{background:var(--teal); color:#04140f;}
+  .buy-btn:disabled{opacity:.4; cursor:not-allowed; background:rgba(255,255,255,.05); color:var(--text-faint); border-color:var(--border);}
+
+  /* ---------- Panel / Tracking / About ---------- */
+  .panel-grid{display:grid; grid-template-columns:340px 1fr; gap:24px; align-items:start;}
+  .panel-card{background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:26px;}
+  .avatar-ring{
+    width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, var(--teal), var(--amber)); font-weight:800; font-size:22px; color:#04140f; margin-bottom:16px;
+  }
+  .info-row{display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--border-soft); font-size:14px;}
+  .info-row:last-child{border-bottom:none;}
+  .info-row span{color:var(--text-faint);}
+  .info-row b{font-family:'JetBrains Mono', monospace; font-weight:600;}
+  .empty-state{
+    text-align:center; padding:60px 20px; color:var(--text-faint); border:1px dashed var(--border); border-radius:var(--radius);
+  }
+  .order-item{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;
+  }
+  .order-item .code{font-family:'JetBrains Mono', monospace; color:var(--teal); font-size:13px;}
+  .track-box{display:flex; gap:10px; max-width:480px; margin-bottom:26px;}
+  input[type=text], input[type=password], input[type=number]{
+    background:var(--bg-elev); border:1px solid var(--border); color:var(--text);
+    padding:11px 14px; border-radius:10px; font-size:14px; font-family:inherit; width:100%; outline:none; transition:.15s;
+  }
+  input:focus{border-color:var(--teal);}
+  label{font-size:12.5px; color:var(--text-faint); margin-bottom:6px; display:block;}
+  .field{margin-bottom:14px;}
+  .about-card{background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:34px; max-width:640px;}
+  .about-card .info-row b{font-family:'Vazirmatn'; font-weight:600;}
+
+  footer{border-top:1px solid var(--border-soft); padding:30px 24px; text-align:center; color:var(--text-faint); font-size:13px;}
+
+  /* ---------- Modal ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(4,6,10,.72); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .modal{
+    background:var(--bg-elev); border:1px solid var(--border); border-radius:16px;
+    width:100%; max-width:420px; overflow:hidden; box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+    animation:pop .18s ease;
+  }
+  @keyframes pop{from{transform:scale(.96); opacity:0;} to{transform:scale(1); opacity:1;}}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; padding:18px 22px; border-bottom:1px solid var(--border-soft);}
+  .modal-head h3{font-size:16px; font-weight:700;}
+  .modal-head button{background:none; color:var(--text-faint); font-size:20px; line-height:1;}
+  .modal-body{padding:22px;}
+  .tabs{display:flex; background:var(--bg-card); border-radius:10px; padding:4px; margin-bottom:20px;}
+  .tabs button{flex:1; padding:9px; border-radius:8px; background:none; color:var(--text-faint); font-size:13.5px; font-weight:600;}
+  .tabs button.active{background:var(--teal); color:#04140f;}
+  .msg{font-size:13px; padding:10px 12px; border-radius:9px; margin-bottom:14px; display:none;}
+  .msg.show{display:block;}
+  .msg.err{background:rgba(255,107,107,.1); color:var(--danger); border:1px solid rgba(255,107,107,.25);}
+  .msg.ok{background:rgba(52,211,153,.1); color:var(--success); border:1px solid rgba(52,211,153,.25);}
+  .hidden{display:none !important;}
+
+  /* ---------- Mobile menu ---------- */
+  .burger{display:none; background:none; color:var(--text); font-size:22px; padding:6px 10px; border-radius:8px;}
+  .burger:hover{background:rgba(255,255,255,.06);}
+
+  @media(max-width:920px){
+    .hero{grid-template-columns:1fr; padding-top:40px; gap:34px;}
+    .hero h1{font-size:34px;}
+    .panel-grid{grid-template-columns:1fr;}
+    .burger{display:block;}
+    nav{
+      display:none; position:absolute; top:100%; right:0; left:0;
+      flex-direction:column; align-items:stretch; gap:2px;
+      background:var(--bg-elev); border-bottom:1px solid var(--border-soft);
+      padding:10px 16px 16px;
+    }
+    nav.open{display:flex;}
+    nav button{text-align:right; border-radius:9px; padding:12px 14px;}
+    .nav-wrap{flex-wrap:wrap; position:relative;}
+    section{padding:44px 18px;}
+    .grid{grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:14px;}
+    .hero-actions{flex-wrap:wrap;}
+    .stat-row{flex-wrap:wrap; gap:20px;}
+    .track-box{flex-wrap:wrap;}
+    .track-box button{width:100%;}
+  }
+  @media(max-width:480px){
+    .hero h1{font-size:27px;}
+    .auth-zone{gap:6px;}
+    .balance-chip{display:none;}
+    .brand{font-size:17px;}
+    .grid{grid-template-columns:repeat(auto-fill, minmax(135px,1fr));}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand"><span class="dot">&lt;/&gt;</span> Shop <span style="color:var(--teal)">313</span></div>
+    <nav id="mainNav">
+      <button data-view="home" class="active">خانه</button>
+      <button data-view="products">محصولات</button>
+      <button data-view="panel">پنل کاربری</button>
+      <button data-view="track">پیگیری سفارش</button>
+      <button data-view="about">درباره ما</button>
+      <button data-view="admin">پنل مدیریت</button>
+    </nav>
+    <div class="auth-zone" id="authZone"></div>
+    <button class="burger" id="burgerBtn" aria-label="منو">☰</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>Shop 313 — ساخته‌شده بر پایه‌ی منطق برنامه‌ی پایتونِ Abolfazl313 · نسخه‌ی وب</footer>
+
+<!-- Auth Modal -->
+<div class="overlay" id="authOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3>ورود به فروشگاه</h3><button onclick="closeModal('authOverlay')">×</button></div>
+    <div class="modal-body">
+      <div class="tabs">
+        <button id="tabLogin" class="active" onclick="switchAuthTab('login')">ورود</button>
+        <button id="tabSignup" onclick="switchAuthTab('signup')">ثبت‌نام</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+
+      <div id="loginForm">
+        <div class="field"><label>نام کاربری</label><input type="text" id="loginUser" placeholder="مثلاً ali"></div>
+        <div class="field"><label>رمز عبور</label><input type="password" id="loginPass"></div>
+        <button class="btn btn-primary" style="width:100%" onclick="doLogin()">ورود</button>
+        <p style="font-size:12px; color:var(--text-faint); margin-top:14px;">برای تست: ali/123456 — sara/654321 — amir/111111</p>
+      </div>
+
+      <div id="signupForm" class="hidden">
+        <div class="field"><label>نام کاربری</label><input type="text" id="suUser" maxlength="24"></div>
+        <div class="field"><label>رمز عبور</label><input type="password" id="suPass" maxlength="40"></div>
+        <div class="field"><label>نام و نام‌خانوادگی</label><input type="text" id="suName" maxlength="60"></div>
+        <div class="field"><label>شهر</label><input type="text" id="suCity" maxlength="40"></div>
+        <div class="field"><label>کد پستی</label><input type="text" id="suPostal" maxlength="20"></div>
+        <div class="field"><label>موجودی اولیه کیف پول (تومان)</label><input type="number" id="suBalance" value="50000"></div>
+        <button class="btn btn-primary" style="width:100%" onclick="doSignup()">ثبت‌نام</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item info modal (mirrors show_info + "ادامه") -->
+<div class="overlay" id="itemOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3>تایید خرید</h3><button onclick="closeModal('itemOverlay')">×</button></div>
+    <div class="modal-body" id="itemModalBody"></div>
+  </div>
+</div>
+
+<!-- Bill / receipt modal -->
+<div class="overlay" id="billOverlay">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head"><h3>فاکتور خرید</h3><button onclick="closeModal('billOverlay')">×</button></div>
+    <div class="modal-body" id="billModalBody"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   Shop 313 — Web Edition
+   منطقِ زیر همان منطق برنامه‌ی پایتونِ اصلی است (کلاس‌ها/دیکشنری‌ها/شرط‌ها)
+   فقط به‌جای ورودی از کنسول، از رابط گرافیکی استفاده می‌کند.
+   داده‌ها فقط در حافظه‌ی مرورگر نگه داشته می‌شوند (دقیقاً مثل نسخه‌ی
+   پایتون که با هر اجرای جدید از صفر شروع می‌شد) و با رفرش صفحه پاک می‌شوند.
+===================================================================== */
+
+// ---------- متغیرهای سراسری (معادل globals پایتون) ----------
+const usersList = {};   // معادل users_list
+const itemDic = {};     // معادل item_dic
+const itemList = [];    // معادل item_list
+const orderList = {};   // معادل order_list
+let thisUser = null;    // معادل this_user
+
+// ---------- کلاس‌های اصلی (معادل بخش ۱ و ۲ پایتون) ----------
+class Delivery{
+  constructor(city, postal, type){
+    this.city = city; this.postal = postal; this.type = type;
+  }
+  toString(){
+    return `شهر: ${this.city} | کد پستی: ${this.postal} | نحوه ارسال: ${this.type}`;
+  }
+}
+
+class Account{
+  constructor(username, name, password, balance, postal, city){
+    this.username = username;
+    this.name = name;
+    this.password = password;
+    this.balance = balance;
+    this.city = city;
+    this.postal = postal;
+    this.createTime = new Date();
+    this.delivery = new Delivery(city, postal, "پست");
+    usersList[username] = {
+      name, password, balance, city, postal,
+      createTime: this.createTime, account: this, delivery: this.delivery
+    };
+  }
+}
+
+function createCode(){ // معادل create_code
+  const chars = "0123456789";
+  let out = "";
+  for(let i=0;i<10;i++) out += chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+
+class Item{
+  constructor(name, displayName, quan, price, img){
+    this.name = name; this.displayName = displayName;
+    this.quan = quan; this.price = price; this.img = img;
+    itemList.push(name);
+    itemDic[name] = { quan, price, item: this };
+  }
+}
+
+class Order{
+  constructor(customer, item){
+    this.customer = customer;
+    this.item = item;
+    this.orderTime = new Date();
+    this.code = createCode();
+    if(item.quan > 0){
+      this.f = "سفارش شما ثبت شد";
+      this.p = true;
+      orderList[this.code] = { customer, item: item.name, itemFa: item.displayName, time: this.orderTime, code: this.code };
+    } else {
+      this.f = "موجودی کالا کافی نیست.";
+      this.p = false;
+    }
+  }
+}
+
+class Bill{
+  constructor(order, delivery){
+    this.order = order; this.delivery = delivery;
+    this.totalPrice = order.item.price;
+  }
+}
+
+// ---------- حساب‌های نمونه (دقیقاً مثل نسخه‌ی پایتون) ----------
+new Account("ali","Ali Ahmadi","123456",50000,"556778","Karaj");
+new Account("sara","Sara Mohammadi","654321",82000,"333456","Tehran");
+new Account("amir","Amir Hosseini","111111",30000,"788908","Isfahan");
+new Account("reza","Reza Karimi","987654",120000,"168932","Mashhad");
+new Account("nima","Nima Shakiba","246810",65000,"178934","Yazd");
+
+// ---------- کالاهای فروشگاه (۴ مورد اصلی + محصولات جدید تا ۱۵ مورد) ----------
+// نکته برای خودت: هر آدرس عکس یک کلیدواژه‌ی انگلیسیِ مرتبط با کالا از سرویس LoremFlickr
+// می‌گیره (برخلاف نسخه‌ی قبلی که عکس تصادفیِ بی‌ربط می‌داد). برای عوض کردن هر عکس
+// کافیه همین رشته‌ی Q("...") رو با آدرس عکس دلخواه خودت (هر لینکی که به .jpg/.png ختم بشه) جایگزین کنی.
+const Q = (keyword)=>`https://loremflickr.com/500/380/${keyword}`;
+new Item("Laptop","لپ‌تاپ",10,40000,Q("laptop"));
+new Item("Mouse","ماوس",18,2000,Q("computer-mouse"));
+new Item("Keyboard","کیبورد",15,5000,Q("computer-keyboard"));
+new Item("Monitor","مانیتور",8,10000,Q("computer-monitor"));
+new Item("Headphone","هدفون",12,8000,Q("headphones"));
+new Item("Webcam","وبکم",9,6000,Q("webcam"));
+new Item("Speaker","اسپیکر",14,7000,Q("bluetooth-speaker"));
+new Item("MousePad","ماوس‌پد",30,800,Q("mousepad"));
+new Item("FlashDrive","فلش مموری",25,1500,Q("usb-flash-drive"));
+new Item("ExternalHDD","هارد اکسترنال",7,15000,Q("external-hard-drive"));
+new Item("PowerBank","پاوربانک",20,4000,Q("powerbank"));
+new Item("SmartWatch","ساعت هوشمند",6,22000,Q("smartwatch"));
+new Item("Tablet","تبلت",5,28000,Q("tablet-device"));
+new Item("Printer","پرینتر",4,18000,Q("printer"));
+new Item("Router","روتر",10,9000,Q("wifi-router"));
+
+// ================== رابط کاربری ==================
+const fmt = n => Number(n).toLocaleString('en-US');
+// امنیت: هر متنی که کاربر خودش وارد کرده (نام، شهر، کد پستی، نام محصول و ...) قبل از
+// چسباندن به HTML باید از این تابع رد بشه تا کسی نتونه با وارد کردن کد <script> صفحه رو دستکاری کنه.
+function esc(str){
+  return String(str ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[c]));
+}
+const app = document.getElementById('app');
+let currentView = 'home';
+
+function setView(v){
+  currentView = v;
+  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active', b.dataset.view===v));
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('mainNav').classList.remove('open');
+}
+document.querySelectorAll('#mainNav button').forEach(b=>b.addEventListener('click', ()=>setView(b.dataset.view)));
+document.getElementById('burgerBtn').addEventListener('click', ()=>{
+  document.getElementById('mainNav').classList.toggle('open');
+});
+
+function renderAuthZone(){
+  const zone = document.getElementById('authZone');
+  if(thisUser){
+    zone.innerHTML = `
+      <div class="balance-chip">👛 <b>${fmt(thisUser.balance)}</b> تومان</div>
+      <button class="btn btn-ghost" onclick="setView('panel')">${esc(thisUser.name.split(' ')[0])}</button>
+      <button class="btn btn-danger" onclick="doLogout()">خروج</button>`;
+  } else {
+    zone.innerHTML = `<button class="btn btn-primary" onclick="openModal('authOverlay')">ورود | ثبت‌نام</button>`;
+  }
+}
+
+function openModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+function switchAuthTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active', tab==='login');
+  document.getElementById('tabSignup').classList.toggle('active', tab==='signup');
+  document.getElementById('loginForm').classList.toggle('hidden', tab!=='login');
+  document.getElementById('signupForm').classList.toggle('hidden', tab!=='signup');
+  showAuthMsg('');
+}
+function showAuthMsg(text, type='err'){
+  const el = document.getElementById('authMsg');
+  if(!text){ el.classList.remove('show'); return; }
+  el.textContent = text; el.className = `msg show ${type}`;
+}
+
+// ---- ورود (معادل بخش «ورود») ----
+function doLogin(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if(!usersList[u]){ showAuthMsg('نام کاربری اشتباه است.'); return; }
+  if(usersList[u].password !== p){ showAuthMsg('رمز عبور اشتباه است!'); return; }
+  thisUser = usersList[u].account;
+  closeModal('authOverlay');
+  renderAuthZone();
+  setView('products');
+}
+
+// ---- ثبت‌نام (معادل بخش «ثبت نام») ----
+function doSignup(){
+  const u = document.getElementById('suUser').value.trim();
+  const p = document.getElementById('suPass').value;
+  const name = document.getElementById('suName').value.trim();
+  const city = document.getElementById('suCity').value.trim();
+  const postal = document.getElementById('suPostal').value.trim();
+  const balance = parseInt(document.getElementById('suBalance').value || '0', 10);
+  if(!u || !p || !name || !city || !postal){ showAuthMsg('همه‌ی فیلدها الزامی هستند.'); return; }
+  if(usersList[u]){ showAuthMsg('این نام کاربری قبلا ثبت شده است.'); return; }
+  thisUser = new Account(u, name, p, balance, postal, city);
+  closeModal('authOverlay');
+  renderAuthZone();
+  setView('products');
+}
+
+function doLogout(){
+  thisUser = null;
+  renderAuthZone();
+  setView('home');
+}
+
+// ---- خرید (معادل بخش «حلقه‌ی خرید») ----
+function tryBuy(key){
+  if(!thisUser){ openModal('authOverlay'); return; }
+  const rec = itemDic[key];
+  const item = rec.item;
+  const body = document.getElementById('itemModalBody');
+  if(rec.quan <= 0){
+    body.innerHTML = `<p>متاسفانه این کالا موجود نیست.</p>
+      <button class="btn btn-ghost" style="width:100%; margin-top:16px" onclick="closeModal('itemOverlay')">باشه</button>`;
+    openModal('itemOverlay');
+    return;
+  }
+  body.innerHTML = `
+    <div style="display:flex; gap:14px; align-items:center; margin-bottom:16px;">
+      <img src="${item.img}" style="width:64px;height:64px;border-radius:10px;object-fit:cover;">
+      <div>
+        <div style="font-weight:700">${esc(item.displayName)}</div>
+        <div class="mono" style="font-size:12px;color:var(--text-faint)">${esc(item.name)}</div>
+      </div>
+    </div>
+    <div class="info-row"><span>موجودی کالا</span><b>${rec.quan}</b></div>
+    <div class="info-row"><span>قیمت کالا</span><b>${fmt(rec.price)} تومان</b></div>
+    <div class="info-row"><span>موجودی کیف پول شما</span><b>${fmt(thisUser.balance)} تومان</b></div>
+    <div style="display:flex; gap:10px; margin-top:20px;">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal('itemOverlay')">انصراف</button>
+      <button class="btn btn-primary" style="flex:1" onclick="confirmBuy('${key}')">ادامه (خرید)</button>
+    </div>`;
+  openModal('itemOverlay');
+}
+
+function confirmBuy(key){
+  const rec = itemDic[key];
+  const item = rec.item;
+  if(thisUser.balance < rec.price){
+    document.getElementById('itemModalBody').innerHTML =
+      `<p style="color:var(--danger)">موجودی حساب شما کم است.</p>
+       <button class="btn btn-ghost" style="width:100%; margin-top:16px" onclick="closeModal('itemOverlay')">باشه</button>`;
+    return;
+  }
+  const order = new Order(thisUser.name, item);
+  if(!order.p){
+    document.getElementById('itemModalBody').innerHTML =
+      `<p style="color:var(--danger)">${order.f}</p>
+       <button class="btn btn-ghost" style="width:100%; margin-top:16px" onclick="closeModal('itemOverlay')">باشه</button>`;
+    return;
+  }
+  item.quan -= 1;
+  rec.quan -= 1;
+  thisUser.balance -= rec.price;
+  const bill = new Bill(order, thisUser.delivery);
+  closeModal('itemOverlay');
+  showBill(bill);
+  renderAuthZone();
+  render();
+}
+
+function showBill(bill){
+  const d = bill.order.orderTime;
+  const dateStr = d.toLocaleDateString('fa-IR') + ' ' + d.toLocaleTimeString('fa-IR', {hour:'2-digit', minute:'2-digit'});
+  document.getElementById('billModalBody').innerHTML = `
+    <div class="terminal-card" style="box-shadow:none;">
+      <div class="terminal-head"><i></i><i></i><i></i><span>receipt.txt</span></div>
+      <div class="terminal-body">
+        <div class="l"><span class="c">// سفارش شما ثبت شد</span></div>
+        <div class="l"><span class="k">کد سفارش:</span> ${esc(bill.order.code)}</div>
+        <div class="l"><span class="k">کالا:</span> ${esc(bill.order.item.displayName)}</div>
+        <div class="l"><span class="k">تاریخ ثبت:</span> ${dateStr}</div>
+        <div class="l"><span class="k">قیمت کل:</span> ${fmt(bill.totalPrice)} تومان</div>
+        <div class="l"><span class="k">آدرس تحویل:</span> ${esc(bill.delivery.toString())}</div>
+        <div class="l" style="margin-top:12px;color:var(--text-faint)">از انتخاب شما سپاس‌گذاریم.<span class="cursor"></span></div>
+      </div>
+    </div>
+    <button class="btn btn-primary" style="width:100%; margin-top:16px" onclick="closeModal('billOverlay')">متوجه شدم</button>`;
+  openModal('billOverlay');
+}
+
+// ================== ویوها ==================
+function render(){
+  if(currentView==='home') return renderHome();
+  if(currentView==='products') return renderProducts();
+  if(currentView==='panel') return renderPanel();
+  if(currentView==='track') return renderTrack();
+  if(currentView==='about') return renderAbout();
+  if(currentView==='admin') return renderAdmin();
+}
+
+function renderHome(){
+  app.innerHTML = `
+  <section class="hero">
+    <div>
+      <div class="eyebrow">SHOP_313 // ONLINE</div>
+      <h1>فروشگاهی که از <span>خط‌فرمان</span><br>به وب رسید.</h1>
+      <p>نسخه‌ی وب فروشگاه ۳۱۳ — همان منطقِ حساب کاربری، سفارش و فاکتورِ برنامه‌ی پایتونِ اصلی، این‌بار در قالب یک رابط گرافیکی مدرن با ۱۵ محصول واقعی.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="setView('products')">مشاهده محصولات</button>
+        <button class="btn btn-ghost" onclick="openModal('authOverlay')">${thisUser? 'پنل کاربری' : 'ورود / ثبت‌نام'}</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>${itemList.length}</b><span>محصول فعال</span></div>
+        <div class="stat"><b>${Object.keys(usersList).length}</b><span>کاربر ثبت‌شده</span></div>
+        <div class="stat"><b>${Object.keys(orderList).length}</b><span>سفارش ثبت‌شده</span></div>
+      </div>
+    </div>
+    <div class="terminal-card">
+      <div class="terminal-head"><i></i><i></i><i></i><span>shop_313.py</span></div>
+      <div class="terminal-body">
+        <div class="l"><span class="c">$</span> python shop_313.py</div>
+        <div class="l">Welcome to Shop.</div>
+        <div class="l"><span class="k">1</span>- Sign in / Sign up</div>
+        <div class="l"><span class="k">3</span>- Buy</div>
+        <div class="l"><span class="k">4</span>- Order tracking</div>
+        <div class="l" style="margin-top:10px;">$ <span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+  ${renderProductsPreview()}
+  `;
+}
+
+function renderProductsPreview(){
+  const items = itemList.slice(0,4);
+  return `
+  <section>
+    <div class="section-head">
+      <div><h2>پرفروش‌ترین‌ها</h2><p>چهار محصولِ اصلیِ نسخه‌ی اولِ فروشگاه</p></div>
+      <button class="btn btn-ghost" onclick="setView('products')">مشاهده همه ←</button>
+    </div>
+    <div class="grid">${items.map(k=>productCard(k)).join('')}</div>
+  </section>`;
+}
+
+function stockBadge(rec){
+  if(rec.quan<=0) return `<span class="stock-badge out">ناموجود</span>`;
+  if(rec.quan<=5) return `<span class="stock-badge low">موجودی کم: ${rec.quan}</span>`;
+  return `<span class="stock-badge ok">موجود: ${rec.quan}</span>`;
+}
+
+function productCard(key){
+  const rec = itemDic[key]; const item = rec.item;
+  return `
+  <div class="card">
+    <div class="img-wrap"><img src="${esc(item.img)}" alt="${esc(item.displayName)}" loading="lazy">${stockBadge(rec)}</div>
+    <div class="card-body">
+      <h3>${esc(item.displayName)}</h3>
+      <div class="sku">SKU: ${esc(item.name.toUpperCase())}</div>
+      <div class="price-row">
+        <div class="price">${fmt(rec.price)}<small> تومان</small></div>
+        <button class="buy-btn" ${rec.quan<=0?'disabled':''} onclick="tryBuy('${key}')">خرید</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderProducts(){
+  app.innerHTML = `
+  <section>
+    <div class="section-head">
+      <div><h2>همه محصولات</h2><p>${itemList.length} کالا در انبار فروشگاه ۳۱۳</p></div>
+      ${!thisUser? '<div class="msg show err" style="margin:0">برای خرید، ابتدا وارد حساب خود شوید.</div>' : ''}
+    </div>
+    <div class="grid">${itemList.map(k=>productCard(k)).join('')}</div>
+  </section>`;
+}
+
+function renderPanel(){
+  if(!thisUser){
+    app.innerHTML = `<section><div class="empty-state">
+      <h3 style="margin-bottom:10px;color:var(--text)">وارد نشده‌اید</h3>
+      <p>برای دیدن پنل کاربری، اول وارد حساب خود شوید.</p>
+      <button class="btn btn-primary" style="margin-top:18px" onclick="openModal('authOverlay')">ورود / ثبت‌نام</button>
+    </div></section>`;
+    return;
+  }
+  const myOrders = Object.values(orderList).filter(o=>o.customer===thisUser.name);
+  app.innerHTML = `
+  <section>
+    <div class="section-head"><div><h2>پنل کاربری</h2><p>اطلاعات حساب و تاریخچه‌ی سفارش‌های شما</p></div></div>
+    <div class="panel-grid">
+      <div class="panel-card">
+        <div class="avatar-ring">${esc(thisUser.name.trim()[0])}</div>
+        <h3 style="margin-bottom:16px;">${esc(thisUser.name)}</h3>
+        <div class="info-row"><span>نام کاربری</span><b>${esc(thisUser.username)}</b></div>
+        <div class="info-row"><span>موجودی کیف پول</span><b>${fmt(thisUser.balance)} تومان</b></div>
+        <div class="info-row"><span>شهر</span><b>${esc(thisUser.city)}</b></div>
+        <div class="info-row"><span>کد پستی</span><b>${esc(thisUser.postal)}</b></div>
+        <div class="info-row"><span>نحوه ارسال</span><b>${thisUser.delivery.type}</b></div>
+        <button class="btn btn-danger" style="width:100%; margin-top:18px" onclick="doLogout()">خروج از حساب</button>
+      </div>
+      <div>
+        <h3 style="margin-bottom:14px; font-size:16px;">تاریخچه سفارش‌ها (${myOrders.length})</h3>
+        ${myOrders.length===0 ? `<div class="empty-state">هنوز سفارشی ثبت نکرده‌اید.</div>` :
+          myOrders.map(o=>`
+          <div class="order-item">
+            <div><b>${esc(o.itemFa)}</b><div class="code">کد: ${esc(o.code)}</div></div>
+            <div style="color:var(--text-faint); font-size:13px;">${o.time.toLocaleDateString('fa-IR')}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderTrack(){
+  app.innerHTML = `
+  <section>
+    <div class="section-head"><div><h2>پیگیری سفارش</h2><p>کد ۱۰ رقمی سفارش خود را وارد کنید</p></div></div>
+    <div class="track-box">
+      <input type="text" id="trackCode" placeholder="مثلاً 4821093756">
+      <button class="btn btn-primary" onclick="doTrack()">جست‌وجو</button>
+    </div>
+    <div id="trackResult"></div>
+  </section>`;
+}
+
+function doTrack(){
+  const code = document.getElementById('trackCode').value.trim();
+  const res = document.getElementById('trackResult');
+  const o = orderList[code];
+  if(!o){
+    res.innerHTML = `<div class="empty-state">سفارشی با این کد پیدا نشد.</div>`;
+    return;
+  }
+  res.innerHTML = `
+    <div class="terminal-card" style="max-width:520px;">
+      <div class="terminal-head"><i></i><i></i><i></i><span>order_${esc(o.code)}.log</span></div>
+      <div class="terminal-body">
+        <div class="l"><span class="k">مشتری:</span> ${esc(o.customer)}</div>
+        <div class="l"><span class="k">کالا:</span> ${esc(o.itemFa)}</div>
+        <div class="l"><span class="k">زمان ثبت:</span> ${o.time.toLocaleString('fa-IR')}</div>
+        <div class="l" style="margin-top:10px; color:var(--text-faint);">اگر سفارش به دست شما نرسیده با پشتیبانی تماس بگیرید.</div>
+      </div>
+    </div>`;
+}
+
+// ================== پنل مدیریت ==================
+// نکته امنیتی مهم: این پنل فقط سمت مرورگره (بدون سرور واقعی)، پس هرکسی که کد صفحه رو
+// ببینه می‌تونه این رمز رو پیدا کنه. برای یه فروشگاه واقعی حتماً باید این بخش با یک
+// بک‌اند واقعی و رمز هش‌شده جایگزین بشه. اینجا فقط برای مدیریت شخصیِ خودت روی یه دمو است.
+// برای عوض کردن رمز مدیر، فقط مقدار زیر رو تغییر بده:
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "admin313";
+let isAdmin = false;
+
+function renderAdmin(){
+  if(!isAdmin){
+    app.innerHTML = `
+    <section style="max-width:420px;">
+      <div class="section-head"><div><h2>ورود مدیر</h2><p>این بخش فقط برای مدیریت فروشگاه است</p></div></div>
+      <div class="panel-card">
+        <div class="msg" id="adminMsg"></div>
+        <div class="field"><label>نام کاربری مدیر</label><input type="text" id="adminUser"></div>
+        <div class="field"><label>رمز عبور مدیر</label><input type="password" id="adminPass"></div>
+        <button class="btn btn-primary" style="width:100%" onclick="doAdminLogin()">ورود به پنل مدیریت</button>
+      </div>
+    </section>`;
+    return;
+  }
+  app.innerHTML = `
+  <section>
+    <div class="section-head">
+      <div><h2>پنل مدیریت</h2><p>افزودن، ویرایش و حذف محصولات</p></div>
+      <button class="btn btn-danger" onclick="isAdmin=false; renderAdmin();">خروج از پنل مدیریت</button>
+    </div>
+
+    <div class="panel-card" style="margin-bottom:26px;">
+      <h3 style="margin-bottom:16px; font-size:16px;">افزودن محصول جدید</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="field"><label>کلید انگلیسی (بدون فاصله)</label><input type="text" id="npKey" placeholder="مثلاً Charger"></div>
+        <div class="field"><label>نام فارسی</label><input type="text" id="npName" placeholder="مثلاً شارژر"></div>
+        <div class="field"><label>موجودی</label><input type="number" id="npQuan" value="10"></div>
+        <div class="field"><label>قیمت (تومان)</label><input type="number" id="npPrice" value="5000"></div>
+      </div>
+      <div class="field"><label>آدرس عکس (یا کلیدواژه انگلیسی برای عکس خودکار)</label><input type="text" id="npImg" placeholder="مثلاً charger یا یک لینک مستقیم عکس"></div>
+      <div class="msg" id="npMsg"></div>
+      <button class="btn btn-primary" onclick="addProduct()">افزودن محصول</button>
+    </div>
+
+    <h3 style="margin-bottom:14px; font-size:16px;">محصولات فعلی (${itemList.length})</h3>
+    <div id="adminProductList"></div>
+
+    <div class="panel-card" style="margin-top:26px;">
+      <h3 style="margin-bottom:10px; font-size:16px;">ذخیره‌ی دائمی تغییرات</h3>
+      <p style="font-size:13px; color:var(--text-dim); margin-bottom:14px;">
+        تغییرات بالا فقط در همین بازدید از سایت فعال هستن (چون سایت بک‌اند/دیتابیس نداره).
+        برای اینکه محصولات جدید همیشه روی سایت بمونن، کد زیر رو کپی کن و در فایل HTML، به‌جای
+        بخش «کالاهای فروشگاه» (دنبال کامنت مشابه در فایل بگرد) جای‌گزین کن و فایل رو دوباره آپلود کن.
+      </p>
+      <textarea id="exportCode" readonly style="width:100%; min-height:160px; background:var(--bg-elev); border:1px solid var(--border); color:var(--teal); border-radius:10px; padding:14px; font-family:'JetBrains Mono',monospace; font-size:12.5px;"></textarea>
+      <button class="btn btn-ghost" style="margin-top:12px" onclick="copyExportCode()">کپی کد</button>
+    </div>
+  </section>`;
+  renderAdminProductList();
+  document.getElementById('exportCode').value = generateProductCode();
+}
+
+function doAdminLogin(){
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value;
+  if(u===ADMIN_USER && p===ADMIN_PASS){ isAdmin = true; renderAdmin(); }
+  else {
+    const el = document.getElementById('adminMsg');
+    el.textContent = 'نام کاربری یا رمز عبور مدیر اشتباه است.';
+    el.className = 'msg show err';
+  }
+}
+
+function renderAdminProductList(){
+  const box = document.getElementById('adminProductList');
+  box.innerHTML = itemList.map(key=>{
+    const rec = itemDic[key]; const item = rec.item;
+    return `
+    <div class="order-item">
+      <img src="${esc(item.img)}" style="width:46px;height:46px;border-radius:8px;object-fit:cover;">
+      <div style="flex:1; min-width:160px;">
+        <b>${esc(item.displayName)}</b>
+        <div class="mono" style="font-size:11.5px;color:var(--text-faint)">${esc(item.name)}</div>
+      </div>
+      <input type="number" value="${rec.quan}" style="width:80px" onchange="updateProduct('${key}','quan',this.value)">
+      <input type="number" value="${rec.price}" style="width:100px" onchange="updateProduct('${key}','price',this.value)">
+      <button class="btn btn-danger" onclick="deleteProduct('${key}')">حذف</button>
+    </div>`;
+  }).join('');
+}
+
+function addProduct(){
+  const keyRaw = document.getElementById('npKey').value.trim();
+  const key = keyRaw.replace(/\s+/g,'');
+  const name = document.getElementById('npName').value.trim();
+  const quan = parseInt(document.getElementById('npQuan').value || '0', 10);
+  const price = parseInt(document.getElementById('npPrice').value || '0', 10);
+  let imgRaw = document.getElementById('npImg').value.trim();
+  const msg = document.getElementById('npMsg');
+  if(!key || !name || !imgRaw){
+    msg.textContent = 'کلید، نام فارسی و عکس الزامی هستند.'; msg.className='msg show err'; return;
+  }
+  if(itemDic[key]){
+    msg.textContent = 'این کلید قبلا استفاده شده، یک کلید دیگر انتخاب کن.'; msg.className='msg show err'; return;
+  }
+  const img = imgRaw.startsWith('http') ? imgRaw : Q(imgRaw);
+  new Item(key, name, quan, price, img);
+  msg.textContent = 'محصول اضافه شد ✔'; msg.className='msg show ok';
+  ['npKey','npName','npImg'].forEach(id=>document.getElementById(id).value='');
+  renderAdminProductList();
+  document.getElementById('exportCode').value = generateProductCode();
+}
+
+function updateProduct(key, field, value){
+  const rec = itemDic[key];
+  const v = parseInt(value || '0', 10);
+  rec[field] = v;
+  rec.item[field] = v;
+  document.getElementById('exportCode').value = generateProductCode();
+}
+
+function deleteProduct(key){
+  if(!confirm('این محصول حذف بشه؟')) return;
+  delete itemDic[key];
+  const idx = itemList.indexOf(key);
+  if(idx>-1) itemList.splice(idx,1);
+  renderAdminProductList();
+  document.getElementById('exportCode').value = generateProductCode();
+}
+
+function generateProductCode(){
+  return itemList.map(key=>{
+    const rec = itemDic[key]; const item = rec.item;
+    return `new Item(${JSON.stringify(item.name)},${JSON.stringify(item.displayName)},${rec.quan},${rec.price},${JSON.stringify(item.img)});`;
+  }).join('\n');
+}
+
+function copyExportCode(){
+  const ta = document.getElementById('exportCode');
+  ta.select();
+  document.execCommand('copy');
+}
+
+function renderAbout(){
+  app.innerHTML = `
+  <section>
+    <div class="section-head"><div><h2>درباره ما</h2><p>معرفی فروشگاه ۳۱۳</p></div></div>
+    <div class="about-card">
+      <div class="info-row"><span>نام فروشگاه</span><b>Shop 313</b></div>
+      <div class="info-row"><span>سازنده</span><b>Abolfazl313</b></div>
+      <div class="info-row"><span>هسته منطقی</span><b>Python</b></div>
+      <div class="info-row"><span>رابط کاربری</span><b>HTML / CSS / JavaScript</b></div>
+      <div class="info-row"><span>تماس با ما</span><b>@Abolfazl_i313 (Telegram)</b></div>
+      <p style="margin-top:20px; color:var(--text-dim); font-size:14px;">
+        این نسخه‌ی وب، همان منطقِ ثبت‌نام، ورود، خرید، ثبت سفارش و صدور فاکتورِ برنامه‌ی پایتونِ اصلی را
+        با یک رابط گرافیکی مدرن نمایش می‌دهد.
+      </p>
+    </div>
+  </section>`;
+}
+
+// ---------- شروع برنامه ----------
+renderAuthZone();
+render();
+</script>
+</body>
+</html>
